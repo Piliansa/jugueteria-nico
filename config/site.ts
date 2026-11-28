@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Juguetería Nico",
   shortName: "Nico",
 
-  whatsapp: "543442480936",
+  whatsapp: "543442615662",
   whatsappUrl: "https://wa.me/message/KDHODVROB2QGH1",
 
   instagram: "https://instagram.com/jugueteria_nico",
