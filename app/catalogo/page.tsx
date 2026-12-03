@@ -44,7 +44,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
       <Header />
       <CategoriesNav />
 
-      <main className="flex-1 bg-zinc-50">
+      <main className="flex-1">
         <section className="mx-auto max-w-7xl px-3 py-8 sm:px-5 sm:py-12">
           <PromoStrip />
           <div className="h-6" />

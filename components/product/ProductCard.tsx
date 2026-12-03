@@ -134,7 +134,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               ${formatearPrecio(product.precio)}
             </p>
             <p className="mt-1 text-[11px] font-semibold text-green-700 sm:text-xs dark:text-green-400">
-              Efectivo o transferencia
+              Pagando en efectivo
             </p>
             <p className="mt-1 text-[11px] text-zinc-500 sm:text-xs dark:text-zinc-400">
               Lista ${formatearPrecio(product.precioLista ?? 0)}

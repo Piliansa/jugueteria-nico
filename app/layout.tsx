@@ -52,7 +52,9 @@ export default function RootLayout({
       </head>
 
       <body className="min-h-full flex flex-col">
-        <CartProvider>{children}</CartProvider></body>
+        <div aria-hidden="true" className="fondo-pagina" />
+        <CartProvider>{children}</CartProvider>
+      </body>
     </html>
   );
 }

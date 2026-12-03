@@ -14,7 +14,7 @@ export default function CarritoPage() {
       <TopBar />
       <Header />
       <CategoriesNav />
-      <main className="flex-1 bg-zinc-50 dark:bg-zinc-950">
+      <main className="flex-1">
         <CartView />
       </main>
       <Footer />

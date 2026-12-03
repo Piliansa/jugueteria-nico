@@ -150,7 +150,7 @@ export default function CartView() {
           </span>
         </div>
         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Los precios son pagando en efectivo o transferencia. Coordinamos
+          Los precios son pagando en efectivo. Coordinamos
           pago, cuotas y entrega por WhatsApp.
         </p>
 

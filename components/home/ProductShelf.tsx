@@ -17,7 +17,7 @@ export default function ProductShelf({
 }: ProductShelfProps) {
   if (!products.length) return null;
   return (
-    <section className="bg-zinc-50 py-12 sm:py-16">
+    <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-3 sm:px-5">
         <SectionHeader
           eyebrow={eyebrow}
