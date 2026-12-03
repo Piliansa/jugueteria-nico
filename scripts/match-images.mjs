@@ -5,7 +5,7 @@
 // Supabase Storage. Lo que no matchea con confianza, lo lista para revisar
 // a mano en vez de arriesgar una foto equivocada.
 //
-// Cómo usarlo: node scripts/match-images.mjs
+// Cómo usarlo
 
 import { createClient } from "@supabase/supabase-js";
 import { config } from "dotenv";

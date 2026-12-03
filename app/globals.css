@@ -43,3 +43,70 @@ body {
 .animate-marquee {
   animation: marquee 25s linear infinite;
 }
+
+/* ---------- Decoración festiva ---------- */
+
+/* Fondo de la imagen de cada producto: degradé suave + confeti de puntitos */
+.fondo-festivo {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fca5a5 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 22%, #fde047 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 82%, #7dd3fc 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 80%, #86efac 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 8%, #c4b5fd 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 50%, #ffffff 0 35%, transparent 70%),
+    linear-gradient(135deg, #fef3c7, #fce7f3 55%, #e0f2fe);
+}
+
+.dark .fondo-festivo {
+  background-color: #27272a;
+  background-image:
+    radial-gradient(circle at 12% 18%, #f87171 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 22%, #facc15 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 82%, #38bdf8 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 80%, #4ade80 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, #3f3f46 0 35%, transparent 70%),
+    linear-gradient(135deg, #3b2f1d, #3b1d33 55%, #1d2f3b);
+}
+
+@keyframes caer {
+  from {
+    transform: translateY(-2rem) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(32rem) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes rebotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.caer {
+  animation-name: caer;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.rebotar {
+  animation: rebotar 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caer,
+  .rebotar {
+    animation: none;
+  }
+}

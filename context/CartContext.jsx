@@ -60,6 +60,8 @@ export function CartProvider({ children }) {
           codigo: producto.codigo,
           nombre: producto.nombre,
           precio: producto.precio,
+          slug: producto.slug,
+          imagen: producto.imagen,
           cantidad,
         },
       ];
@@ -102,6 +104,7 @@ export function CartProvider({ children }) {
         vaciarCarrito,
         total,
         cantidadTotal,
+        cargado,
       }}
     >
       {children}

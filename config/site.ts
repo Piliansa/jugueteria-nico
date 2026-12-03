@@ -14,7 +14,7 @@ export const siteConfig = {
   locations: ["9 de Julio 1733", "Galarza 796"],
 
   hours: {
-    weekdays: "Lunes a viernes: 08:30 a 12:30 y 16:00 a 20:00",
+    weekdays: "Lunes a viernes: 08:00 a 12:00 y 16:30 a 20:30",
     saturday: "Sábados: 09:00 a 13:00 y 17:00 a 20:00",
   },
 } as const;

@@ -9,12 +9,14 @@ import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
 import GoogleReviews from "@/components/common/GoogleReviews";
 import Reveal from "@/components/common/Reveal";
+import WelcomeModal from "@/components/common/WelcomeModal";
 
 export const revalidate = 300;
 
 export default function Home() {
   return (
     <>
+      <WelcomeModal />
       <TopBar />
       <Header />
       <CategoriesNav />

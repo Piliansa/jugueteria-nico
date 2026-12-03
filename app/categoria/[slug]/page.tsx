@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/product/ProductCard";
 import CategoriesNav from "@/components/layout/CategoriesNav";
+import PromoStrip from "@/components/common/PromoStrip";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
@@ -34,7 +35,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <CategoriesNav />
 
       <main className="flex-1 bg-zinc-50">
-        <section className="mx-auto max-w-7xl px-5 py-12">
+        <section className="mx-auto max-w-7xl px-3 py-8 sm:px-5 sm:py-12">
+          <PromoStrip />
+          <div className="h-6" />
           <Link
             href="/catalogo"
             className="text-sm font-bold text-red-600 hover:text-red-700"
@@ -62,7 +65,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
 
           {categoryProducts.length > 0 ? (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {categoryProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

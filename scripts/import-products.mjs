@@ -266,7 +266,7 @@ function mapRowToProduct(rowCrudo) {
   if (!codigo || !nombreCrudo) return null;
 
   const nombre = limpiarNombre(nombreCrudo);
-  const rubro = (row["Rubro"] || "Sin categoría").toString().trim();
+  const rubro = (row["Rubro"] || "JUGUETERIA").toString().trim();
   const marca = (row["Marca"] || "").toString().trim();
 
   return {
@@ -278,8 +278,8 @@ function mapRowToProduct(rowCrudo) {
     categoria_tienda: categorizar(nombre, rubro, marca),
     descripcion: "",
     edad: "Consultar",
-    precio: Number(row["Final $"]) || 0,
-    stock: Number(row["Existencia"]) || 0,
+    precio: Math.round(Number(row["Final $"]) || 0),
+    stock: Math.floor(Number(row["Existencia"]) || 0),
     codigo_barras: row["Cod. Barras"]
       ? row["Cod. Barras"].toString().trim()
       : null,

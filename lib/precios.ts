@@ -39,3 +39,12 @@ export function calcularCuotaSinInteres(
 ): number {
   return precioLista / cantidadCuotas;
 }
+
+/**
+ * Porcentaje real de descuento pagando en efectivo respecto del precio de lista.
+ * Con un recargo de 15%: 0.15 / 1.15 = 13,04% -> se muestra "13%".
+ * Se deriva del recargo para que nunca quede un número inventado en la web.
+ */
+export function calcularPorcentajeDescuento(): number {
+  return Math.round((RECARGO_LISTA / (1 + RECARGO_LISTA)) * 100);
+}

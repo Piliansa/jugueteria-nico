@@ -5,6 +5,10 @@ import Badge from "@/components/common/Badge";
 import Attribute from "@/components/common/Attribute";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import { categories } from "@/data/categories";
+import {
+  calcularPorcentajeDescuento,
+  formatearPrecio,
+} from "@/lib/precios";
 
 type ProductDetailProps = {
   product: Product;
@@ -67,32 +71,29 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             </h1>
 
             {/* Precio */}
-            {/* {product.precio > 0 ? (
+            {product.precio > 0 ? (
               <div className="mt-6">
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className="text-4xl font-bold text-gray-900 dark:text-zinc-500">
-                    ${product.precio.toLocaleString("es-AR")}
+                  <p className="text-4xl font-bold text-gray-900 dark:text-zinc-100">
+                    ${formatearPrecio(product.precio)}
                   </p>
                   <span className="rounded-md bg-green-600 px-2 py-1 text-sm font-bold text-white">
-                    12% OFF pagando en efectivo
+                    {calcularPorcentajeDescuento()}% OFF pagando en efectivo
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-gray-500 dark:text-zinc-400">
-                  Precio de lista $
-                  {product.precioLista?.toLocaleString("es-AR", {
-                    maximumFractionDigits: 0,
-                  })}
-                  {" · "}3 cuotas sin interés de $
-                  {product.cuota3?.toLocaleString("es-AR", {
-                    maximumFractionDigits: 0,
-                  })}
+                  Precio de lista ${formatearPrecio(product.precioLista ?? 0)}
+                </p>
+                <p className="mt-2 inline-block rounded-lg bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">
+                  💳 Hasta 3 cuotas sin interés de $
+                  {formatearPrecio(product.cuota3 ?? 0)}
                 </p>
               </div>
             ) : (
               <p className="mt-6 text-3xl font-bold text-red-600">
                 Consultar precio
               </p>
-            )} */}
+            )}
 
             {/* Descripción */}
             <p className="mt-8 leading-8 text-gray-600  dark:text-zinc-500">

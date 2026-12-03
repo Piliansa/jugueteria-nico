@@ -67,3 +67,52 @@ export function obtenerLinkWhatsappProducto(
   const mensaje = construirMensajeWhatsapp(producto);
   return construirUrlWhatsapp(mensaje, numero);
 }
+
+/* ------------------------------------------------------------------ */
+/* Carrito: mensaje con todos los productos del pedido                 */
+/* ------------------------------------------------------------------ */
+
+export interface ItemPedido {
+  nombre: string;
+  precio: number; // precio de contado; 0 = "consultar precio"
+  cantidad: number;
+  slug?: string;
+}
+
+function formatoPesos(valor: number): string {
+  return "$" + valor.toLocaleString("es-AR", { maximumFractionDigits: 0 });
+}
+
+/**
+ * Arma el texto del pedido completo a partir de los items del carrito.
+ * Los productos sin precio (precio 0) se listan como "precio a consultar"
+ * y no suman al total.
+ */
+export function construirMensajePedido(items: ItemPedido[]): string {
+  const lineas = items.map((item) => {
+    const detalle =
+      item.precio > 0
+        ? `${formatoPesos(item.precio)} c/u = ${formatoPesos(item.precio * item.cantidad)}`
+        : "precio a consultar";
+    const link = item.slug
+      ? `\n  https://jugueterianico.com/producto/${item.slug}`
+      : "";
+    return `• ${item.cantidad} x ${item.nombre} (${detalle})${link}`;
+  });
+
+  const total = items.reduce(
+    (acc, item) => acc + (item.precio > 0 ? item.precio * item.cantidad : 0),
+    0,
+  );
+  const hayAConsultar = items.some((item) => item.precio <= 0);
+
+  return [
+    "¡Hola! Quiero hacer este pedido:",
+    "",
+    ...lineas,
+    "",
+    `Total en efectivo: ${formatoPesos(total)}${hayAConsultar ? " (sin contar los productos a consultar)" : ""}`,
+    "",
+    "¿Me confirman disponibilidad, forma de pago y entrega? ¡Gracias!",
+  ].join("\n");
+}

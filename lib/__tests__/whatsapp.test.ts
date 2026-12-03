@@ -11,6 +11,7 @@ import {
   construirMensajeWhatsapp,
   construirUrlWhatsapp,
   obtenerLinkWhatsappProducto,
+  construirMensajePedido,
 } from "../whatsapp";
 
 describe("construirMensajeWhatsapp", () => {
@@ -79,5 +80,40 @@ describe("obtenerLinkWhatsappProducto", () => {
     expect(link.startsWith("https://wa.me/5493442000000?text=")).toBe(true);
     expect(decodeURIComponent(link)).toContain("Pelota N°5");
     expect(decodeURIComponent(link)).toContain("5000");
+  });
+});
+
+describe("construirMensajePedido", () => {
+  it("lista cada producto con su cantidad y suma el total", () => {
+    const items = [
+      { nombre: "Pelota", precio: 1000, cantidad: 2 },
+      { nombre: "Muñeca", precio: 500, cantidad: 1 },
+    ];
+
+    const mensaje = construirMensajePedido(items);
+
+    expect(mensaje).toContain("2 x Pelota");
+    expect(mensaje).toContain("1 x Muñeca");
+    expect(mensaje).toContain("Total en efectivo: $2.500");
+  });
+
+  it("no suma los productos sin precio y los marca a consultar", () => {
+    const items = [
+      { nombre: "Pelota", precio: 1000, cantidad: 1 },
+      { nombre: "Triciclo", precio: 0, cantidad: 1 },
+    ];
+
+    const mensaje = construirMensajePedido(items);
+
+    expect(mensaje).toContain("precio a consultar");
+    expect(mensaje).toContain("Total en efectivo: $1.000");
+  });
+
+  it("incluye el link del producto cuando hay slug", () => {
+    const mensaje = construirMensajePedido([
+      { nombre: "Pelota", precio: 1000, cantidad: 1, slug: "pelota" },
+    ]);
+
+    expect(mensaje).toContain("https://jugueterianico.com/producto/pelota");
   });
 });

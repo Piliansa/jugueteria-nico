@@ -19,9 +19,19 @@ export default function AddToCartButton({ producto }) {
     setTimeout(() => setAgregado(false), 1500);
   }
 
+  // "relative z-20" lo pone por encima de la capa invisible que hace
+  // clickeable toda la tarjeta, así el botón realmente funciona.
   return (
-    <button onClick={handleClick} className="boton-agregar-carrito">
-      {agregado ? "¡Agregado! ✓" : "Agregar al carrito"}
+    <button
+      type="button"
+      onClick={handleClick}
+      className={`relative z-20 mt-2 w-full rounded-xl px-3 py-2 text-xs font-bold text-white shadow transition active:scale-95 sm:text-sm ${
+        agregado
+          ? "bg-green-600"
+          : "bg-red-600 hover:bg-red-700"
+      }`}
+    >
+      {agregado ? "¡Agregado! ✓" : "🛒 Agregar al carrito"}
     </button>
   );
 }
