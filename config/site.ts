@@ -6,7 +6,7 @@ export const siteConfig = {
   whatsappUrl: "https://wa.me/message/KDHODVROB2QGH1",
 
   instagram: "https://instagram.com/jugueteria_nico",
-  instagramHandle: "@jugueteria_nico",
+  instagramHandle: "Insta: @jugueteria_nico",
 
   city: "Concepción del Uruguay, Entre Ríos",
   foundedYear: 1991,
