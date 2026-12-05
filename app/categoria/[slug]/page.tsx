@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/product/ProductCard";
 import CategoriesNav from "@/components/layout/CategoriesNav";
+import AvisoCatalogo from "@/components/common/AvisoCatalogo";
 import PromoStrip from "@/components/common/PromoStrip";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -63,6 +64,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               {categoryProducts.length === 1 ? "producto" : "productos"}
             </p>
           </div>
+
+          <AvisoCatalogo />
 
           {categoryProducts.length > 0 ? (
             <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">

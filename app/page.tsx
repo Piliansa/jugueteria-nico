@@ -10,6 +10,7 @@ import TopBar from "@/components/layout/TopBar";
 import GoogleReviews from "@/components/common/GoogleReviews";
 import Reveal from "@/components/common/Reveal";
 import WelcomeModal from "@/components/common/WelcomeModal";
+import AvisoCatalogo from "@/components/common/AvisoCatalogo";
 
 export const revalidate = 300;
 
@@ -25,6 +26,9 @@ export default function Home() {
         <Reveal>
           <CategoryGrid />
         </Reveal>
+        <div className="mx-auto max-w-7xl px-3 sm:px-5">
+          <AvisoCatalogo />
+        </div>
         <Reveal delay={100}>
           <FeaturedProducts />
         </Reveal>
