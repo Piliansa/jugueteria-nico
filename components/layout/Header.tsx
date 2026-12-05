@@ -15,6 +15,7 @@ export default function Header() {
             width={160}
             height={70}
             priority
+            className="h-auto w-[160px]"
           />
         </Link>
         <CartLink/>

@@ -54,7 +54,10 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="text-4xl font-black tracking-tight text-zinc-900 sm:text-5xl">
+              <h1
+                id="catalogo"
+                className="scroll-mt-4 text-4xl font-black tracking-tight text-zinc-900 sm:text-5xl"
+              >
                 Catálogo
               </h1>
 

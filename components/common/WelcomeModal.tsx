@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -53,8 +54,22 @@ export default function WelcomeModal() {
         aria-modal="true"
         aria-labelledby="titulo-bienvenida"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-b from-sky-100 via-white to-rose-100 p-6 text-center shadow-2xl dark:from-indigo-950 dark:via-zinc-900 dark:to-rose-950"
+        className="relative flex min-h-[560px] w-full max-w-md flex-col justify-end overflow-hidden overflow-y-auto rounded-3xl text-center shadow-2xl sm:min-h-[600px]"
+        style={{ maxHeight: "94dvh" }}
       >
+        {/* foto de fondo: Papá Noel de Lego en la playa del río Uruguay */}
+        <Image
+          src="/fondo-cartel-lego.jpg"
+          alt=""
+          fill
+          priority
+          sizes="448px"
+          className="object-cover object-top"
+        />
+
+        {/* velo: deja ver la foto arriba y se va aclarando para que el texto se lea */}
+        <div aria-hidden="true" className="velo-cartel absolute inset-0" />
+
         {/* emojis que caen */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {confetti.map((emoji, i) => (
@@ -76,30 +91,29 @@ export default function WelcomeModal() {
           type="button"
           onClick={cerrar}
           aria-label="Cerrar"
-          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-lg font-bold text-zinc-600 shadow hover:bg-white dark:bg-zinc-800 dark:text-zinc-200"
+          className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-lg font-bold text-zinc-600 shadow hover:bg-white dark:bg-zinc-800 dark:text-zinc-200"
         >
           ×
         </button>
 
-        <div className="relative z-10 pt-4">
-          <p className="rebotar text-6xl">🎅</p>
+        <div className="relative z-10 p-6 pt-4">
           <h2
             id="titulo-bienvenida"
-            className="mt-3 font-heading text-4xl leading-tight text-red-600 dark:text-red-400"
+            className="font-heading text-4xl leading-tight text-red-600 dark:text-red-400"
           >
             ¡Felices Fiestas!
           </h2>
           <p className="mt-2 font-heading text-xl text-sky-700 dark:text-sky-300">
             Los mejores regalos te esperan 🎁
           </p>
-          <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-200">
+          <p className="mt-3 text-sm font-medium text-zinc-800 dark:text-zinc-100">
             Tenemos juguetes para hacer sonreír a toda la familia.
             ¡Entrá y elegí el tuyo!
           </p>
 
           <div className="mt-5 flex flex-col gap-2">
             <Link
-              href="/catalogo"
+              href="/catalogo#catalogo"
               onClick={cerrar}
               className="rounded-2xl bg-red-600 px-5 py-3 font-heading text-lg text-white shadow-lg transition hover:bg-red-700 active:scale-95"
             >
@@ -108,7 +122,7 @@ export default function WelcomeModal() {
             <button
               type="button"
               onClick={cerrar}
-              className="rounded-2xl px-5 py-2 text-sm font-semibold text-zinc-600 hover:underline dark:text-zinc-300"
+              className="rounded-2xl px-5 py-2 text-sm font-semibold text-zinc-700 hover:underline dark:text-zinc-200"
             >
               Seguir mirando
             </button>
