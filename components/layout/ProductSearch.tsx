@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { getProducts } from "@/lib/products";
+import { siteConfig } from "@/config/site";
 import type { Product } from "@/types/Product";
 
 function normalizeText(text: string) {
@@ -52,6 +53,7 @@ export default function ProductSearch() {
     .slice(0, 5);
 
   const showSuggestions = isOpen && normalizedQuery.length > 0;
+  const showHelp = isOpen && normalizedQuery.length === 0;
 
   return (
     <form
@@ -72,7 +74,7 @@ export default function ProductSearch() {
         onFocus={() => setIsOpen(true)}
         placeholder="Buscá juguetes, marcas o librería..."
         autoComplete="off"
-        className="h-11 min-w-0 flex-1 rounded-l-xl border border-zinc-300 px-4 outline-none ring-red-500 focus:ring-2"
+        className="h-11 min-w-0 flex-1 rounded-l-xl border border-zinc-300 bg-white px-4 text-zinc-900 outline-none ring-red-500 placeholder:text-zinc-500 focus:ring-2"
       />
 
       <button
@@ -129,10 +131,42 @@ export default function ProductSearch() {
               </Link>
             </>
           ) : (
-            <p className="px-4 py-4 text-sm text-zinc-600">
-              No encontramos productos para “{query}”.
-            </p>
+            <div className="px-4 py-4 text-sm text-zinc-600">
+              <p>No encontramos productos para “{query}”.</p>
+              <p className="mt-2">
+                Puede que todavía no lo hayamos cargado.{" "}
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-green-700 hover:underline"
+                >
+                  Consultanos por WhatsApp
+                </a>{" "}
+                y te asesoramos.
+              </p>
+            </div>
           )}
+        </div>
+      )}
+
+      {showHelp && (
+        <div className="absolute top-full z-50 mt-2 w-full rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 shadow-xl">
+          <p className="font-bold">💡 ¿Qué estás buscando?</p>
+          <p className="mt-1">
+            Escribí el nombre, la marca o el tipo de juguete (por ejemplo
+            “muñeca”, “autos” o “rasti”). Estamos sumando artículos a la
+            tienda: si no lo encontrás, escribinos por WhatsApp y te
+            asesoramos.
+          </p>
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block rounded-lg bg-green-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-green-700"
+          >
+            Consultar por WhatsApp
+          </a>
         </div>
       )}
     </form>

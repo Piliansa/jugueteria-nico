@@ -5,9 +5,12 @@ export default function AvisoCatalogo() {
   return (
     <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/95 p-4 text-sm text-amber-900 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-amber-800 dark:bg-amber-950/80 dark:text-amber-100">
       <p>
-        <span className="font-bold">🚧 Estamos armando la tienda online.</span>{" "}
-        Puede que todavía falten algunos artículos. Si buscás un producto en
-        particular, consultanos por WhatsApp y te asesoramos.
+        <span className="font-bold">
+          🚧 Estamos sumando artículos a la tienda online.
+        </span>{" "}
+        Usá el <span className="font-bold">buscador</span> para encontrar lo
+        que estás buscando y, si tenés cualquier duda, consultanos por
+        WhatsApp: te asesoramos.
       </p>
       <a
         href={siteConfig.whatsappUrl}
