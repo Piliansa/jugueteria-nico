@@ -1,6 +1,7 @@
 ﻿import CategoryGrid from "@/components/home/CategoryGrid";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import HeroCarousel from "@/components/home/HeroCarousel";
+import CatalogCTA from "@/components/home/CatalogCTA";
 import NewProducts from "@/components/home/NewProducts";
 import Brands from "@/components/home/Brands";
 import CategoriesNav from "@/components/layout/CategoriesNav";
@@ -22,6 +23,7 @@ export default function Home() {
       <Header />
       <CategoriesNav />
       <main>
+        <CatalogCTA />
         <HeroCarousel />
         <Reveal>
           <CategoryGrid />

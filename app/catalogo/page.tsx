@@ -3,6 +3,7 @@ import ProductCard from "@/components/product/ProductCard";
 import CategoriesNav from "@/components/layout/CategoriesNav";
 import AvisoCatalogo from "@/components/common/AvisoCatalogo";
 import PromoStrip from "@/components/common/PromoStrip";
+import ProductSearch from "@/components/layout/ProductSearch";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
@@ -42,7 +43,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   return (
     <>
       <TopBar />
-      <Header />
+      <Header ocultarBuscador />
       <CategoriesNav />
 
       <main className="flex-1">
@@ -73,6 +74,19 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
               {filteredProducts.length}{" "}
               {filteredProducts.length === 1 ? "producto" : "productos"}
             </p>
+          </div>
+
+          {/* buscador a la vista, justo debajo del título */}
+          <div className="mt-5 max-w-2xl">
+            <ProductSearch key={rawQuery} valorInicial={rawQuery} grande />
+            {rawQuery && (
+              <Link
+                href="/catalogo#catalogo"
+                className="mt-2 inline-block text-sm font-bold text-red-600 hover:underline dark:text-red-400"
+              >
+                ✕ Quitar búsqueda y ver todo
+              </Link>
+            )}
           </div>
 
           <AvisoCatalogo />

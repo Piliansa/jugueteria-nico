@@ -14,9 +14,19 @@ function normalizeText(text: string) {
     .toLowerCase();
 }
 
-export default function ProductSearch() {
+type ProductSearchProps = {
+  // texto con el que arranca el buscador (por ejemplo la búsqueda actual del catálogo)
+  valorInicial?: string;
+  // versión más grande, para usarla dentro de la página del catálogo
+  grande?: boolean;
+};
+
+export default function ProductSearch({
+  valorInicial = "",
+  grande = false,
+}: ProductSearchProps) {
   const [products, setProducts] = useState<Product[]>([]);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(valorInicial);
   const [isOpen, setIsOpen] = useState(false);
   const contenedorRef = useRef<HTMLFormElement>(null);
 
@@ -74,11 +84,11 @@ export default function ProductSearch() {
         onFocus={() => setIsOpen(true)}
         placeholder="Buscá juguetes, marcas o librería..."
         autoComplete="off"
-        className="h-11 min-w-0 flex-1 rounded-l-xl border border-zinc-300 bg-white px-4 text-zinc-900 outline-none ring-red-500 placeholder:text-zinc-500 focus:ring-2"
+        className={`${grande ? "h-14 text-lg" : "h-11"} min-w-0 flex-1 rounded-l-xl border border-zinc-300 bg-white px-4 text-zinc-900 outline-none ring-red-500 placeholder:text-zinc-500 focus:ring-2`}
       />
 
       <button
-        className="rounded-r-xl bg-red-600 px-5 font-bold text-white transition hover:bg-red-700"
+        className={`rounded-r-xl bg-red-600 font-bold text-white transition hover:bg-red-700 ${grande ? "px-6 text-lg" : "px-5"}`}
         type="submit"
       >
         Buscar

@@ -4,7 +4,12 @@ import ProductSearch from "@/components/layout/ProductSearch";
 import ThemeToggle from "@/components/common/ThemeToggle";
 import CartLink from "@/components/CartLink";
 
-export default function Header() {
+type HeaderProps = {
+  // en el catálogo el buscador va debajo del título, así que acá se esconde
+  ocultarBuscador?: boolean;
+};
+
+export default function Header({ ocultarBuscador = false }: HeaderProps) {
   return (
     <header className="border-b border-zinc-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-4 lg:flex-row lg:items-center">
@@ -19,14 +24,11 @@ export default function Header() {
           />
         </Link>
         <CartLink/>
-        <ProductSearch />
-
-        <Link
-          href="/catalogo"
-          className="text-sm font-bold text-zinc-800 hover:text-red-600"
-        >
-          Ver catálogo
-        </Link>
+        {ocultarBuscador ? (
+          <div aria-hidden="true" className="hidden flex-1 lg:block" />
+        ) : (
+          <ProductSearch />
+        )}
         <ThemeToggle />
       </div>
     </header>
