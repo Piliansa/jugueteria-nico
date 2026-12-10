@@ -2,6 +2,7 @@
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import HeroCarousel from "@/components/home/HeroCarousel";
 import CatalogCTA from "@/components/home/CatalogCTA";
+import InstagramInvite from "@/components/home/InstagramInvite";
 import NewProducts from "@/components/home/NewProducts";
 import Brands from "@/components/home/Brands";
 import CategoriesNav from "@/components/layout/CategoriesNav";
@@ -36,6 +37,9 @@ export default function Home() {
         </Reveal>
         <Reveal delay={100}>
           <NewProducts />
+        </Reveal>
+        <Reveal delay={100}>
+          <InstagramInvite />
         </Reveal>
         <Reveal delay={100}>
           <Brands />
