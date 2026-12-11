@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fredoka } from "next/font/google";
    import { CartProvider } from "@/context/CartContext";
+import Analytics from "@/components/common/Analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <div aria-hidden="true" className="fondo-pagina" />
         <CartProvider>{children}</CartProvider>
+        <Analytics />
       </body>
     </html>
   );
