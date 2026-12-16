@@ -20,16 +20,16 @@ function Estrellas({ className = "" }: { className?: string }) {
 export default function GoogleReviews() {
   return (
     <section className="mx-auto max-w-7xl px-3 py-10 sm:px-5 sm:py-14">
-      <h2 className="font-heading text-2xl font-bold text-zinc-900 sm:text-3xl dark:text-white">
+      <h2 className="text-center font-heading text-2xl font-bold text-zinc-900 sm:text-3xl dark:text-white">
         Lo que dicen nuestros clientes
       </h2>
 
-      <div className="mt-5 flex flex-col items-start gap-4 rounded-2xl bg-white p-5 text-zinc-900 shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="mx-auto mt-5 flex max-w-3xl flex-col items-center gap-4 rounded-2xl bg-white p-5 text-center text-zinc-900 shadow-md sm:flex-row sm:justify-center sm:gap-10 sm:p-6 sm:text-left">
         <div className="flex items-center gap-4">
           <span className="font-heading text-5xl font-black leading-none">
             {googleInfo.puntaje.toFixed(1).replace(".", ",")}
           </span>
-          <span className="flex flex-col">
+          <span className="flex flex-col items-center sm:items-start">
             <Estrellas className="text-2xl" />
             <span className="text-sm font-medium text-zinc-600">
               {googleInfo.cantidad} opiniones en Google · sucursal{" "}
@@ -49,11 +49,11 @@ export default function GoogleReviews() {
       </div>
 
       {resenas.length > 0 && (
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 flex flex-wrap justify-center gap-4">
           {resenas.map((resena) => (
             <figure
               key={`${resena.autor}-${resena.texto.slice(0, 20)}`}
-              className="rounded-2xl bg-white p-5 text-zinc-900 shadow-md"
+              className="w-full rounded-2xl bg-white p-5 text-center text-zinc-900 shadow-md sm:w-[22rem]"
             >
               <Estrellas className="text-lg" />
               <blockquote className="mt-3 text-zinc-700">
