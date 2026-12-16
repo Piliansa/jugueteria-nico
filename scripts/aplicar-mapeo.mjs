@@ -75,7 +75,7 @@ async function main() {
 
       const { error: updateError } = await supabase
         .from("products")
-        .update({ imagen: publicUrlData.publicUrl })
+        .update({ imagen: `${publicUrlData.publicUrl}?v=${Date.now()}` })
         .eq("codigo", codigo);
       if (updateError) throw updateError;
 

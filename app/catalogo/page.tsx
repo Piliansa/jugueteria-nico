@@ -8,8 +8,11 @@ import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
 import { getProducts } from "@/lib/products";
+import { mezclarPriorizando } from "@/lib/mezclar";
 
-export const revalidate = 300;
+// La página se arma en cada visita: así el orden aleatorio cambia cada vez que
+// alguien entra al catálogo (si se guardara en caché, todos verían el mismo orden).
+export const dynamic = "force-dynamic";
 
 type CatalogPageProps = {
   searchParams: Promise<{
@@ -32,13 +35,23 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 
   const products = await getProducts();
 
-  const filteredProducts = products.filter((product) => {
+  const productsFiltrados = products.filter((product) => {
     const searchableText = normalizeText(
       `${product.nombre} ${product.marca} ${product.categoria} ${product.edad}`,
     );
 
     return searchableText.includes(query);
   });
+
+  // Sin búsqueda: orden aleatorio, pero con los productos que tienen foto real
+  // primero (los que muestran el regalo de relleno van al final).
+  // Con búsqueda: se mantiene el orden alfabético para recorrer fácil los resultados.
+  const filteredProducts = query
+    ? productsFiltrados
+    : mezclarPriorizando(
+        productsFiltrados,
+        (product) => product.imagen !== "/products/placeholder.png",
+      );
 
   return (
     <>
