@@ -10,6 +10,7 @@ export default async function NewProducts() {
       title="Novedades"
       products={products}
       titleColorClassName="text-emerald-600 dark:text-emerald-400"
+      carrusel
     />
   );
 }

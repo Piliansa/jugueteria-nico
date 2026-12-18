@@ -141,7 +141,7 @@ export async function getNewProducts(): Promise<Product[]> {
     .select("*")
     .eq("nuevo", true)
     .gt("stock", 0)
-    .limit(8);
+    .limit(24);
   if (error) return [];
   return data.map(toProduct);
 }
