@@ -72,6 +72,12 @@ const PALABRAS_DE_PESO = [
       "maquillaje",
       "huevo sorpresa",
       "mi bebe",
+      "accesorio",
+      "bebe",
+      "caballo",
+      "sairy",
+      "babycorn",
+      "acc",
     ],
   },
   {
@@ -149,6 +155,9 @@ const PALABRAS_DE_PESO = [
       "mecedora",
       "balde",
       "carretilla",
+      "agua",
+      "r/c",
+      "shot",
     ],
   },
 ];
@@ -186,6 +195,7 @@ const PALABRAS_GENERALES = [
       "metal machines",
       "die-cast",
       "pinypon action",
+      "usb",
     ],
   },
   {
@@ -210,6 +220,8 @@ const PALABRAS_GENERALES = [
       "juego de",
       "uno",
       "oca",
+      "hielo",
+      "monos",
     ],
   },
   {
@@ -232,7 +244,14 @@ const PALABRAS_GENERALES = [
   },
   {
     slug: "construccion",
-    palabras: ["rasti", "ladrillo", "construccion", "encastre", "lego", "constructor"],
+    palabras: [
+      "rasti",
+      "ladrillo",
+      "construccion",
+      "encastre",
+      "lego",
+      "constructor",
+    ],
   },
   {
     slug: "arte",
@@ -240,7 +259,7 @@ const PALABRAS_GENERALES = [
   },
   {
     slug: "aire-libre",
-    palabras: ["piscina", "patineta", "futbol", "sunca", "arco"],
+    palabras: ["piscina", "patineta", "futbol", "sunca", "arco", "agua"],
   },
   {
     slug: "bebes",
