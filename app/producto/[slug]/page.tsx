@@ -7,8 +7,11 @@ import Header from "@/components/layout/Header";
 import CategoriesNav from "@/components/layout/CategoriesNav";
 import Footer from "@/components/layout/Footer";
 import { getProductBySlug, getProductsByCategory } from "@/lib/products";
+import { mezclarPriorizando } from "@/lib/mezclar";
 
-export const revalidate = 300;
+// La página se arma en cada visita: así los productos recomendados cambian cada
+// vez (si se guardara en caché, se verían siempre los mismos durante 5 minutos).
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{
@@ -63,11 +66,15 @@ export default async function ProductPage({ params }: Props) {
     );
   }
 
-  // productos recomendados: misma categoría, sin incluir el que ya estás mirando
+  // productos recomendados: misma categoría, sin incluir el que ya estás mirando.
+  // Se eligen al azar en cada visita, y los que tienen foto real van primero.
   const relacionados = producto.categoriaTienda
-    ? (await getProductsByCategory(producto.categoriaTienda))
-        .filter((p) => p.slug !== producto.slug)
-        .slice(0, 4)
+    ? mezclarPriorizando(
+        (await getProductsByCategory(producto.categoriaTienda)).filter(
+          (p) => p.slug !== producto.slug,
+        ),
+        (p) => p.imagen !== "/products/placeholder.png",
+      ).slice(0, 4)
     : [];
 
   return (
