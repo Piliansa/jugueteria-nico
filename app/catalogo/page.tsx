@@ -4,11 +4,13 @@ import CategoriesNav from "@/components/layout/CategoriesNav";
 import AvisoCatalogo from "@/components/common/AvisoCatalogo";
 import PromoStrip from "@/components/common/PromoStrip";
 import ProductSearch from "@/components/layout/ProductSearch";
+import OrdenarProductos from "@/components/common/OrdenarProductos";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
 import { getProducts } from "@/lib/products";
 import { mezclarPriorizando } from "@/lib/mezclar";
+import { leerOrden, ordenarProductos } from "@/lib/ordenar";
 
 // La página se arma en cada visita: así el orden aleatorio cambia cada vez que
 // alguien entra al catálogo (si se guardara en caché, todos verían el mismo orden).
@@ -17,6 +19,7 @@ export const dynamic = "force-dynamic";
 type CatalogPageProps = {
   searchParams: Promise<{
     q?: string | string[];
+    orden?: string | string[];
   }>;
 };
 
@@ -32,6 +35,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 
   const rawQuery = typeof params.q === "string" ? params.q.trim() : "";
   const query = normalizeText(rawQuery);
+  const orden = leerOrden(params.orden);
 
   const products = await getProducts();
 
@@ -43,10 +47,13 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
     return searchableText.includes(query);
   });
 
-  // Sin búsqueda: orden aleatorio, pero con los productos que tienen foto real
-  // primero (los que muestran el regalo de relleno van al final).
-  // Con búsqueda: se mantiene el orden alfabético para recorrer fácil los resultados.
-  const filteredProducts = query
+  // Si la persona eligió un orden (precio, nombre), se respeta.
+  // Si no: sin búsqueda, orden aleatorio con los productos con foto real primero
+  // (los que muestran el regalo de relleno van al final);
+  // con búsqueda, orden alfabético para recorrer fácil los resultados.
+  const filteredProducts = orden
+    ? ordenarProductos(productsFiltrados, orden)
+    : query
     ? productsFiltrados
     : mezclarPriorizando(
         productsFiltrados,
@@ -105,11 +112,18 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
           <AvisoCatalogo />
 
           {filteredProducts.length > 0 ? (
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              <OrdenarProductos
+                rutaBase="/catalogo"
+                valorActual={orden ?? ""}
+                busqueda={rawQuery}
+              />
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </>
           ) : (
             <div className="mt-10 rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center">
               <h2 className="text-xl font-bold text-zinc-900">

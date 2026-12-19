@@ -6,20 +6,31 @@ import AvisoCatalogo from "@/components/common/AvisoCatalogo";
 import PromoStrip from "@/components/common/PromoStrip";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import OrdenarProductos from "@/components/common/OrdenarProductos";
 import TopBar from "@/components/layout/TopBar";
 import { categories } from "@/data/categories";
 import { getProductsByCategory } from "@/lib/products";
+import { leerOrden, ordenarProductos } from "@/lib/ordenar";
 
-export const revalidate = 300;
+// La página se arma en cada visita porque el orden elegido viaja en la dirección
+// (?orden=precio-asc).
+export const dynamic = "force-dynamic";
 
 type CategoryPageProps = {
   params: Promise<{
     slug: string;
   }>;
+  searchParams: Promise<{
+    orden?: string | string[];
+  }>;
 };
 
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: CategoryPageProps) {
   const { slug } = await params;
+  const orden = leerOrden((await searchParams).orden);
 
   const category = categories.find((item) => item.slug === slug);
 
@@ -27,7 +38,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const categoryProducts = await getProductsByCategory(slug);
+  const productosDeCategoria = await getProductsByCategory(slug);
+  // sin orden elegido se mantiene el alfabético que viene de la base
+  const categoryProducts = orden
+    ? ordenarProductos(productosDeCategoria, orden)
+    : productosDeCategoria;
 
   return (
     <>
@@ -68,11 +83,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <AvisoCatalogo />
 
           {categoryProducts.length > 0 ? (
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-              {categoryProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              <OrdenarProductos
+                rutaBase={`/categoria/${slug}`}
+                valorActual={orden ?? ""}
+              />
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+                {categoryProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </>
           ) : (
             <div className="mt-10 rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center">
               <h2 className="text-xl font-bold text-zinc-900">
