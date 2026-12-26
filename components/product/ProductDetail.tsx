@@ -110,7 +110,13 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
               <Attribute
                 label="Stock"
-                value={<span className="text-green-600">Disponible</span>}
+                value={
+                  product.stock > 0 ? (
+                    <span className="text-green-600">Disponible</span>
+                  ) : (
+                    <span className="text-red-600">Sin stock</span>
+                  )
+                }
               />
             </div>
 
